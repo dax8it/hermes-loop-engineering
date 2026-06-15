@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pyc
+evals/results/latest_*.csv
+evals/results/latest_*.md

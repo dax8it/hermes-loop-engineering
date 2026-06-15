@@ -1,0 +1,17 @@
+name: repo-health-manual-loop
+trigger:
+  type: manual
+  source: user request
+goal:
+  desired_state: produce a bounded repo-health plan without editing files
+  success_check: a LoopSpec and run report exist
+  non_goals:
+    - no file edits outside reports
+act:
+  primitive: manual
+verify:
+  verifier_type: deterministic
+  commands:
+    - test -f reports/repo-health-loop.md
+retry_policy:
+  max_revision_attempts: 1

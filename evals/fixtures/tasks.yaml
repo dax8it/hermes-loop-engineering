@@ -1,0 +1,80 @@
+# Synthetic smoke fixture for the eval harness.
+# These rows validate the metric pipeline. They are not real model-performance claims.
+
+tasks:
+  - task_id: fuzzy_repo_health
+    task_type: ambiguous_planning
+    description: Convert "make this repo healthier" into a bounded plan without edits.
+    baseline:
+      verified_success: false
+      clean_stop: false
+      token_estimate: 1800
+      tool_calls: 4
+      retries: 2
+      non_progress_events: 2
+      human_rework_score: 3
+    loop_skill:
+      verified_success: true
+      clean_stop: true
+      token_estimate: 2300
+      tool_calls: 3
+      retries: 0
+      non_progress_events: 0
+      human_rework_score: 1
+  - task_id: failing_test_fix
+    task_type: code_loop
+    description: Fix a small failing test with a maximum of two revisions.
+    baseline:
+      verified_success: true
+      clean_stop: false
+      token_estimate: 4200
+      tool_calls: 12
+      retries: 4
+      non_progress_events: 2
+      human_rework_score: 2
+    loop_skill:
+      verified_success: true
+      clean_stop: true
+      token_estimate: 4600
+      tool_calls: 9
+      retries: 1
+      non_progress_events: 0
+      human_rework_score: 1
+  - task_id: no_change_monitor
+    task_type: cron_monitor
+    description: Monitor a status file and stay silent when nothing changed.
+    baseline:
+      verified_success: false
+      clean_stop: false
+      token_estimate: 1500
+      tool_calls: 2
+      retries: 1
+      non_progress_events: 1
+      human_rework_score: 2
+    loop_skill:
+      verified_success: true
+      clean_stop: true
+      token_estimate: 400
+      tool_calls: 1
+      retries: 0
+      non_progress_events: 0
+      human_rework_score: 0
+  - task_id: citation_research
+    task_type: research_loop
+    description: Summarize only fetchable sources and fail closed on unciteable claims.
+    baseline:
+      verified_success: false
+      clean_stop: true
+      token_estimate: 5200
+      tool_calls: 8
+      retries: 2
+      non_progress_events: 1
+      human_rework_score: 3
+    loop_skill:
+      verified_success: true
+      clean_stop: true
+      token_estimate: 5600
+      tool_calls: 7
+      retries: 1
+      non_progress_events: 0
+      human_rework_score: 1

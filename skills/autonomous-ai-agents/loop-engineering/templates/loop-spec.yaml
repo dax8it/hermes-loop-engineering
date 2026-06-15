@@ -1,0 +1,81 @@
+# Copy and fill this file before starting any autonomous or semi-autonomous agent loop.
+
+name: ""
+owner: ""
+created_at: ""
+
+trigger:
+  type: manual # manual | slash_command | cron | webhook | kanban | ci | other
+  source: ""
+  schedule: "" # only for cron/time-based loops
+
+goal:
+  desired_state: ""
+  success_check: "" # exact command/API/file/browser/test evidence
+  non_goals: []
+
+scope:
+  workspace: ""
+  branch_or_worktree: ""
+  allowed_paths: []
+  forbidden_paths: []
+  allowed_tools: []
+  forbidden_tools: []
+  allowed_side_effects: []
+  approval_required_for: []
+
+observe:
+  state_sources:
+    - name: ""
+      type: file # file | command | api | browser | ci | db | log | other
+      probe: ""
+      expected_shape: ""
+
+act:
+  primitive: delegate_task # delegate_task | kanban | cron | script_only_cron | manual | external_agent
+  agent_or_profile: ""
+  task_brief: ""
+
+verify:
+  verifier_type: deterministic # deterministic | reviewer_agent | human | mixed
+  commands: []
+  artifacts: []
+  reviewer_brief: ""
+
+retry_policy:
+  max_revision_attempts: 3
+  escalate_if_same_issue_after: 2
+  escalate_if_issue_count_not_decreasing: true
+  stop_on_repeated_tool_no_progress: true
+
+stall_detection:
+  no_state_delta_after_iterations: 1
+  repeated_identical_tool_result_limit: 2
+  repeated_failed_command_limit: 2
+  no_new_evidence_limit: 1
+
+human_gate:
+  ask_when:
+    - ambiguous requirement changes implementation path
+    - public or external side effect is required
+    - revision loop does not converge
+    - verifier cannot prove success
+  options_to_present: []
+
+abort_conditions:
+  - safety invariant violated
+  - missing required credential or dependency blocks the real path
+  - context or budget pressure would force low-quality continuation
+  - destructive action outside approved scope
+
+audit:
+  run_report_path: ""
+  evidence_paths: []
+  event_refs: []
+  task_id: ""
+
+final_report:
+  include_commands: true
+  include_artifacts: true
+  include_failures: true
+  include_next_action: true
