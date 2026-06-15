@@ -99,8 +99,9 @@ Two result types are included:
 
 - `evals/results/2026-06-15-smoke.csv` — synthetic smoke fixture that validates the scoring pipeline. It is not a model-performance claim.
 - `evals/results/2026-06-15-real-hermes.csv` — initial real Hermes CLI benchmark across five local tasks, comparing baseline prompts against the same tasks with the loop-engineering skill loaded.
+- `evals/results/2026-06-15-stress-hermes.csv` — requested stress benchmark covering ambiguous refactor drift, producer/reviewer work, repeated watchdog behavior, intentional verifier failure/retry cap, and public-side-effect escalation.
 
-The first real run showed that the loop skill improved neither success nor efficiency on simple tasks where baseline already achieved 5/5 verified success. The loop-skill mode also used more tokens/tool calls. That is a useful result: the skill should be reserved for ambiguous, durable, risky, recurring, or multi-agent work, not trivial one-shot tasks.
+The first simple-task run showed that the loop skill improved neither success nor efficiency where baseline already achieved 5/5 verified success. The stress run also achieved 5/5 verified success in both modes, while loop-skill mode used more tokens/tool calls overall; the one clear scenario-level improvement was the repeated no-change watchdog. Current interpretation: this skill should not be auto-applied to ordinary one-shot tasks. It is best reserved for workflows where the contract itself matters: durable recurrence, risky side effects, non-progress detection, reviewer separation, or explicit fail-closed escalation.
 
 See `evals/results/` for CSV and summary files.
 

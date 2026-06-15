@@ -8,6 +8,8 @@ This directory contains a small harness for loop-engineering measurement.
 
 `results/2026-06-15-real-hermes.csv` is an initial measured Hermes CLI run across five local tasks. In that run, baseline and loop-skill modes both achieved 5/5 verified success, while loop-skill mode used more tokens/tool calls. That means the first benchmark supports a narrower recommendation: use this skill for high-ambiguity, multi-step, recurring, risky, or multi-agent work; avoid it for simple one-shot tasks.
 
+`results/2026-06-15-stress-hermes.csv` covers five requested stress scenarios: ambiguous refactor drift, producer/reviewer workflow, repeated no-change watchdog, intentional verifier failure with retry cap, and public-side-effect escalation. Both modes achieved 5/5 verified success, but loop-skill mode had higher aggregate cost. The repeated no-change watchdog was the scenario where the loop-skill mode scored better. Treat this as evidence for selective activation, not global preloading.
+
 ## Real benchmark protocol
 
 1. Choose fixed tasks.
