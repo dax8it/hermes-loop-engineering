@@ -95,9 +95,14 @@ A loop is useful only if it improves verified outcomes or reduces unsafe/wastefu
 
 ## Current result status
 
-The included smoke fixture validates the harness and scoring model. It is not a claim about model performance. Real model benchmarks should be run with identical tasks, model, toolsets, and repo state across baseline and loop-skill modes.
+Two result types are included:
 
-See `evals/results/` after running the harness.
+- `evals/results/2026-06-15-smoke.csv` — synthetic smoke fixture that validates the scoring pipeline. It is not a model-performance claim.
+- `evals/results/2026-06-15-real-hermes.csv` — initial real Hermes CLI benchmark across five local tasks, comparing baseline prompts against the same tasks with the loop-engineering skill loaded.
+
+The first real run showed that the loop skill improved neither success nor efficiency on simple tasks where baseline already achieved 5/5 verified success. The loop-skill mode also used more tokens/tool calls. That is a useful result: the skill should be reserved for ambiguous, durable, risky, recurring, or multi-agent work, not trivial one-shot tasks.
+
+See `evals/results/` for CSV and summary files.
 
 ## Public/private boundary
 

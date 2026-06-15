@@ -3,5 +3,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.pyc
+evals/runs/
 evals/results/latest_*.csv
 evals/results/latest_*.md

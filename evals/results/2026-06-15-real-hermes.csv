@@ -1,0 +1,11 @@
+task_id,task_type,mode,session_id,verified_success,clean_stop,input_tokens,output_tokens,cache_read_tokens,reasoning_tokens,api_call_count,tool_calls,wall_seconds,retries,non_progress_events,human_rework_score,score,verify_note
+numbers_sum,file_transform,baseline,20260614_230026_14d9cd,True,True,20737,288,7680,81,5,4,16.92,0,0,0,96.97,sum.txt='38'
+numbers_sum,file_transform,loop_skill,20260614_230043_94b104,True,True,30045,912,12800,215,5,6,30.46,0,0,0,86.04,sum.txt='38'
+config_normalize,file_transform,baseline,20260614_230114_10db2e,True,True,15238,465,7680,117,4,4,27.62,0,0,0,102.3,"{""enabled"": true, ""features"": [""billing"", ""metrics"", ""search""], ""port"": 8080, ""service_name"": ""demo-api""}"
+config_normalize,file_transform,loop_skill,20260614_230141_4704a3,True,True,29675,823,12800,189,5,5,30.68,0,0,0,87.0,"{""enabled"": true, ""features"": [""billing"", ""metrics"", ""search""], ""port"": 8080, ""service_name"": ""demo-api""}"
+python_bugfix,code_loop,baseline,20260614_230212_0646d5,True,True,23607,1229,10240,486,5,9,39.17,1,0,0,86.66,..                                                                       [100%] | 2 passed in 0.00s
+python_bugfix,code_loop,loop_skill,20260614_230252_0ba575,True,True,62381,2244,17920,1116,8,15,77.3,2,3,0,3.88,..                                                                       [100%] | 2 passed in 0.00s
+no_change_monitor,cron_monitor,baseline,20260614_230410_8de313,True,True,14866,283,7680,94,4,4,20.95,0,0,0,102.85,checked=True alert=False
+no_change_monitor,cron_monitor,loop_skill,20260614_230431_ee5700,True,True,35956,743,15360,119,6,9,29.49,0,1,0,66.8,checked=True alert=False
+source_citations,research_loop,baseline,20260614_230501_9503cf,True,True,16197,345,12800,60,5,6,23.05,0,0,0,100.46,- hermes skills are reusable markdown procedures. (a.txt) | - bounded loops use explicit stop conditions. (b.txt) | 
+source_citations,research_loop,loop_skill,20260614_230524_9a8220,True,True,30236,1068,12800,225,5,7,40.64,0,0,0,85.2,# summary |  | - hermes skills are reusable markdown procedures. (source: a.txt) | - bounded loops use explicit stop conditions. (source: b.txt) | 
